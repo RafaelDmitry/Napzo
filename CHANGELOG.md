@@ -3,7 +3,7 @@
 ## Napzo Railway · 29 Desember 2026
 
 - Railway menjadi tampilan utama dengan ilustrasi stasiun, kereta dan Zozo B.
-- Sakelar v0.3 dan Railway membandingkan tampilan dalam aplikasi ini.
+- Tombol perbandingan dihapus karena tiap versi memiliki repositori sendiri.
 - Batas radius 5 km dari situs sebelumnya berlaku untuk pengaturan dan pemantauan alarm.
 
 ## Napzo v0.3 · 28 Desember 2026
