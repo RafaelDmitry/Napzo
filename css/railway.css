@@ -1,43 +1,5 @@
-/* Napzo Railway. Keep the original skin intact for live comparisons. */
-#compare {
-  --knob: #3d3558;
-  position:absolute;
-  left:50%;
-  transform:translateX(-50%);
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  background:#15142afa;
-  border:1px solid #ffffff26;
-  padding:4px;
-  border-radius:30px;
-  isolation:isolate;
-}
-#compare::before {
-  content:"";
-  position:absolute;
-  inset:4px auto 4px 4px;
-  width:calc(50% - 4px);
-  background:var(--knob);
-  box-shadow:0 1px 3px #07031a15,inset 0 0 0 1px #bdb4ff20;
-  z-index:-1;
-  transition:transform .32s cubic-bezier(.3,.8,.3,1.14);
-  border-radius:99px;
-}
-#compare button {
-  padding:6px 12px;
-  gap:6px;
-  font-size:.875rem;
-  min-height:32px;
-  border-radius:25px;
-  background:none;
-  color:var(--muted);
-  transition:color .18s;
-}
-#compare .i {width:16px;height:16px}
-#compare button[aria-pressed=true],#compare button:hover {color:var(--fg)}
-[data-design=rail] #compare::before {transform:translateX(100%)}
-[data-theme=light] #compare {background:#eae6f6;--knob:#fff;border-color:#31146720}
-.app #compare,.horizon {display:none}
+/* Napzo Railway */
+.horizon {display:none}
 [data-design=rail] {
   --ground:#100f20;
   --far:#1b1933;
@@ -174,16 +136,9 @@ html[data-theme=dark]::view-transition-new(root) {animation-name:nightfall}
  .east {right:calc(50% - 955px)}
 }
 @media(max-width:1040px) and (min-width:761px) {
- #compare {left:35%}
- #compare button {padding:5px 9px}
  .tools {gap:5px}
 }
 @media(max-width:760px) {
- body:not(.app) header {margin-bottom:48px}
- #compare {top:calc(100% + 3px);padding:3px}
- #compare button {padding:5px 10px}
- #compare::before {inset:3px auto 3px 3px;width:calc(50% - 3px)}
- #landing {min-height:calc(100svh - var(--bar) - 48px)}
  .hub {padding-top:12px}
  [data-design=rail] .hub {--size:clamp(117px,17svh,153px);padding:10px 0 18px}
  [data-design=rail] .sleep {width:var(--size)}

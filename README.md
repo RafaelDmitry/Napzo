@@ -69,11 +69,10 @@ Leaflet memakai BSD-2-Clause. Font Nunito dan Fredoka memakai SIL Open Font Lice
 
 ## Railway
 
-Use the segmented control at the top to compare the original v0.3 visual treatment with Railway. Append ?design=original or ?design=rail to open either version directly. The Railway repository keeps its preferences separate under napzo.railway.
+Railway menjadi tampilan tetap di repositori utama. Lihat tautan di awal README untuk membuka versi lama dan alternatif. Preferensi Railway tersimpan terpisah di `napzo.railway`.
 
-Click the sleeping owl to open Guide. Toggle day/night with the sun or moon control. The native skin uses local CSS and JavaScript implementations of three interactions from the 21st.dev public component examples.
+Click the sleeping owl to open Guide. Toggle day/night with the sun or moon control. The native skin uses local CSS and JavaScript implementations of two interactions from the 21st.dev public component examples.
 
-- [Segmented Control by Théo Balick](https://21st.dev/@balick/components/segmented-control)
 - [Horizontal Theme Wipe Toggle by Arunachalam](https://21st.dev/@arunachalam/components/theme-wipe-toggle)
 - [Magic Button by Lucas Bassetti](https://21st.dev/@lucasbassetti/components/magic-button/no-rainbow)
 
