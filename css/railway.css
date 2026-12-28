@@ -1,0 +1,209 @@
+/* Napzo Railway. Keep the original skin intact for live comparisons. */
+#compare {
+  --knob: #3d3558;
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  background:#15142afa;
+  border:1px solid #ffffff26;
+  padding:4px;
+  border-radius:30px;
+  isolation:isolate;
+}
+#compare::before {
+  content:"";
+  position:absolute;
+  inset:4px auto 4px 4px;
+  width:calc(50% - 4px);
+  background:var(--knob);
+  box-shadow:0 1px 3px #07031a15,inset 0 0 0 1px #bdb4ff20;
+  z-index:-1;
+  transition:transform .32s cubic-bezier(.3,.8,.3,1.14);
+  border-radius:99px;
+}
+#compare button {
+  padding:6px 12px;
+  gap:6px;
+  font-size:.875rem;
+  min-height:32px;
+  border-radius:25px;
+  background:none;
+  color:var(--muted);
+  transition:color .18s;
+}
+#compare .i {width:16px;height:16px}
+#compare button[aria-pressed=true],#compare button:hover {color:var(--fg)}
+[data-design=rail] #compare::before {transform:translateX(100%)}
+[data-theme=light] #compare {background:#eae6f6;--knob:#fff;border-color:#31146720}
+.app #compare,.horizon {display:none}
+[data-design=rail] {
+  --ground:#100f20;
+  --far:#1b1933;
+  --near:#262245;
+  --trees:#393262;
+  --rail:#a594d9;
+  --paint:#40365f;
+  --cloud:#47416b;
+  --lit:#ffd477;
+  --stripe:#ac7cf5;
+}
+[data-design=rail][data-theme=light] {
+  --ground:#fff9ed;
+  --far:#f5ebdc;
+  --near:#ebe0df;
+  --trees:#c2abd2;
+  --rail:#624687;
+  --paint:#d2b8ef;
+  --cloud:#b6a7ca;
+  --lit:#fbae25;
+  --stripe:#8561c2;
+}
+[data-design=rail] body:not(.app) {
+  --field:#2a2744;
+  --glass:#211f36;
+  --edge:#3a3654;
+  --muted:#b4adc9;
+  --brand:#8253f1;
+  background:var(--ground);
+  isolation:isolate;
+  overflow-x:clip;
+}
+[data-design=rail][data-theme=light] body:not(.app) {
+  --field:#f1ebfc;
+  --glass:#fffefb;
+  --edge:#ded8e6;
+  --muted:#645875;
+  --brand:#7143dc;
+}
+[data-design=rail] body:not(.app)::before {background:var(--ground)}
+[data-design=rail] .zozo {background-image:url('../assets/zozo-b.png');filter:none}
+[data-design=rail] .sleep {
+  width:clamp(135px,20svh,185px);
+  animation:doze 4.8s ease-in-out infinite;
+  cursor:pointer;
+  border-radius:50%;
+  transform-origin:50% 96%;
+}
+[data-design=rail] .sleep em {display:none}
+[data-design=rail] .sleep:is(:hover,:focus-visible) {background-position:50% center;animation:none}
+@keyframes doze {50% {transform:scale(1.018,.968) rotate(-1.3deg)}}
+[data-design=rail] .hub {width:min(100%,432px)}
+[data-design=rail] h1 {font-size:clamp(3.25rem,7.8svh,4.75rem);letter-spacing:-.035em;margin:2px 0 7px}
+[data-design=rail] .slogan {letter-spacing:.01em}
+[data-design=rail] .tools :is(.sign,#theme,#lang) {box-shadow:none;backdrop-filter:none;border-color:var(--edge)}
+[data-design=rail] .actions {gap:12px;margin-top:clamp(21px,3.4svh,34px)}
+[data-design=rail] .actions .card {
+  border-radius:16px;
+  backdrop-filter:none;
+  box-shadow:none;
+  font-size:1.0625rem;
+  letter-spacing:0;
+  padding:10px 19px;
+  height:clamp(58px,7.9svh,70px);
+  gap:15px;
+  transition:background .2s,box-shadow .16s, transform .16s,border-color .2s;
+}
+[data-design=rail] .actions .card .i:first-child {
+  width:25px;height:25px;padding:1px;background:transparent;border-radius:0;
+}
+[data-design=rail] .actions .card .i:last-child {width:17px;opacity:.7}
+[data-design=rail] .actions .card.primary {
+  background:var(--brand);
+  border-color:#a285ff;
+  box-shadow:0 4px 0 #522caf,inset 0 1px 0 #fff2;
+  margin-bottom:4px;
+}
+[data-design=rail] .actions .card.primary .i:last-child {width:21px;opacity:1}
+[data-design=rail] .actions .card.primary:hover {
+  background:#895af9;
+  transform:translateY(-2px);
+  box-shadow:0 6px 0 #5028ae,inset 0 1px 0 #fff2;
+}
+[data-design=rail] .actions .card.primary:active {
+  background:#7040e2;
+  box-shadow:0 1px 0 #46219c;
+  transform:translateY(3px);
+}
+[data-design=rail] .actions .card:not(.primary):active {transform:translateY(1px)}
+[data-design=rail] .actions .card[data-act=donate] .i:first-child {transition:fill .2s;fill:transparent}
+[data-design=rail] .actions .card[data-act=donate]:hover .i:first-child {fill:currentColor}
+[data-design=rail] .actions .card .i:last-child {transition:transform .22s}
+[data-design=rail] .actions .card:hover .i:last-child {transform:translateX(3px)}
+[data-design=rail] footer button {font-size:.875rem}
+[data-design=rail] .divider {margin:5px 0;position:relative;gap:10px}
+[data-design=rail] .divider span {font-size:0;width:8px;height:8px;border-radius:50%;border:2px solid var(--rail)}
+[data-design=rail] .divider::after,[data-design=rail] .divider::before {
+  height:2px;
+  background:linear-gradient(to right,var(--rail),var(--edge));
+}
+[data-design=rail] .divider::after {transform:scaleX(-1)}
+[data-design=rail] .horizon {
+  position:absolute;
+  display:block;
+  pointer-events:none;
+  width:100vw;
+  left:50%;
+  transform:translateX(-50%);
+  top:50%;
+  height:0;
+}
+.horizon svg {position:absolute;display:block;width:calc(50% - 215px);overflow:visible;transform:translateY(-92.42%)}
+.west {left:0}
+.east {right:0}
+.daylight,[data-theme=light] .moon {display:none}
+[data-theme=light] .daylight {display:block}
+.carriage {animation:arrive 15s ease-in-out infinite; transform:translateX(0)}
+@keyframes arrive {
+  0%,25%,100% { transform:translateX(0) }
+  50%,58% { transform:translateX(62px) }
+}
+.horizon .east {overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0%,black 2%);mask-image:linear-gradient(90deg,transparent 0%,black 2%)}
+.horizon .east .carriage {clip-path:inset(0 0 0 0)}
+[data-design=rail] :is(.hub,footer) {position:relative}
+[data-design=rail] .sky {opacity:.9}
+html::view-transition-old(root),html::view-transition-new(root) {animation:none;mix-blend-mode:normal}
+html::view-transition-new(root) {animation:daybreak .44s cubic-bezier(.3,.1,.2,1) both}
+html[data-theme=dark]::view-transition-new(root) {animation-name:nightfall}
+@keyframes daybreak {from {clip-path:inset(0 0 0 100%)}to {clip-path:inset(0)}}
+@keyframes nightfall {from {clip-path:inset(0 100% 0 0)}to {clip-path:inset(0)}}
+@media(min-width:1800px){
+ .horizon svg {max-width:740px}
+ .west {left:calc(50% - 955px)}
+ .east {right:calc(50% - 955px)}
+}
+@media(max-width:1040px) and (min-width:761px) {
+ #compare {left:35%}
+ #compare button {padding:5px 9px}
+ .tools {gap:5px}
+}
+@media(max-width:760px) {
+ body:not(.app) header {margin-bottom:48px}
+ #compare {top:calc(100% + 3px);padding:3px}
+ #compare button {padding:5px 10px}
+ #compare::before {inset:3px auto 3px 3px;width:calc(50% - 3px)}
+ #landing {min-height:calc(100svh - var(--bar) - 48px)}
+ .hub {padding-top:12px}
+ [data-design=rail] .hub {--size:clamp(117px,17svh,153px);padding:10px 0 18px}
+ [data-design=rail] .sleep {width:var(--size)}
+ [data-design=rail] h1 {font-size:3.1rem;margin:0 0 4px}
+ [data-design=rail] .slogan {font-size:1.0625rem}
+ [data-design=rail] .actions {gap:10px;margin-top:20px}
+ [data-design=rail] .actions .card {font-size:1rem;gap:12px;padding-inline:16px;height:clamp(55px,7.25svh,63px)}
+ [data-design=rail] .divider {position:static}
+ [data-design=rail] .horizon {top:calc(10px + var(--size) * .91)}
+ .horizon svg {width:calc(50% - var(--size)*.39)}
+ [data-design=rail] footer button {font-size:.8125rem}
+}
+@media (max-height:730px) {
+ [data-design=rail] .hub {--size:105px;padding:6px 0 11px}
+ [data-design=rail] .sleep {width:var(--size)}
+ [data-design=rail] .actions {margin-top:14px;gap:9px}
+ [data-design=rail] .actions .card {height:53px}
+ [data-design=rail] h1 {font-size:2.8rem}
+ [data-design=rail] footer {padding-bottom:12px}
+}
+@media (max-width:375px) {
+ [data-design=rail] footer button {padding-inline:6px}
+}
